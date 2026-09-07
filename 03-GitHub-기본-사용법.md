@@ -198,6 +198,43 @@ git checkout -b 새브랜치명
 - 작성 중 유사한 기존 이슈가 있으면 GitHub가 자동 제안하므로, 중복 등록 전에 확인하시기 바랍니다.
 - PR 설명에 `Closes #이슈번호`를 적으면 PR 병합 시 해당 이슈가 자동으로 닫힙니다.
 
+## 6. GitHub Pages로 웹 게시하기
+
+### 6-1. GitHub Pages란
+
+GitHub Pages는 레포지토리에 있는 정적 파일(HTML, CSS, JS 등)을 별도의 서버 없이 웹사이트 형태로 바로 게시해 주는 기능입니다. 랜딩 페이지, 문서 사이트, 프로젝트 소개 페이지 등을 빠르게 배포할 때 활용할 수 있습니다.
+
+> **주의**: 로얄앤컴퍼니 조직(`royalnco`)은 **GitHub Team** 플랜을 사용 중이므로, 비공개(Private) 저장소에서도 Pages 게시(빌드)가 가능합니다. 다만 **게시된 웹사이트 자체는 기본적으로 누구나 접속 가능한 공개 상태**로 열립니다. 소스 저장소가 비공개라 해도 사이트 접근을 비공개로 제한하려면 GitHub Enterprise Cloud 플랜의 Pages 접근 제어 기능이 필요하며, Team 플랜에서는 지원되지 않습니다. 따라서 외부에 노출되면 안 되는 내용은 Pages로 게시하지 않으시기 바랍니다.
+
+### 6-2. 게시 소스 선택 방식
+
+Pages가 어떤 파일을 웹사이트로 변환할지 지정하는 방식은 두 가지입니다.
+
+
+| 방식                     | 설명                                                                        | 적합한 경우                            |
+| -------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------- |
+| **브랜치/폴더 지정**    | 특정 브랜치(예: `main`)의 특정 폴더(예: 루트 또는 `/docs`)를 게시 소스로 지정 | 별도 빌드 없이 완성된 HTML만 게시할 때 |
+| **GitHub Actions 사용** | 빌드·배포 워크플로우를 구성해, 커밋 시 자동으로 빌드 후 게시                | React·Vue 등 빌드가 필요한 프로젝트    |
+
+### 6-3. 설정 절차 (브랜치/폴더 지정 방식)
+
+1. 게시할 레포지토리에 `index.html`, `index.md`, 또는 `README.md` 중 하나를 게시 소스 최상위(또는 `/docs` 폴더 최상위)에 준비합니다.
+2. 레포지토리 **Settings** 탭 → 왼쪽 메뉴의 **Code, planning, and automation** 섹션 → **Pages**를 클릭합니다.
+3. **Build and deployment**의 **Source**에서 **Deploy from a branch**를 선택합니다.
+4. 게시할 **Branch**와 폴더(`/ (root)` 또는 `/docs`)를 선택하고 **Save**를 클릭합니다.
+5. 저장 후 화면에 게시 완료 안내와 함께 접속 주소가 표시됩니다. 반영까지 최대 10분 정도 소요될 수 있습니다.
+
+> [!TIP]
+> **Claude Code 프롬프트 예시**: "이 레포지토리에 GitHub Pages 설정해줘."
+
+### 6-4. 접속 주소 형식
+
+
+| 사이트 유형                                | 주소 형식                                     | 예시                                                  |
+| --------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------- |
+| 조직/사용자 사이트(레포명이 `royalnco.github.io`인 경우) | `https://<조직 또는 사용자명>.github.io`      | `https://royalnco.github.io`                         |
+| 프로젝트 사이트(그 외 일반 레포명)          | `https://<조직 또는 사용자명>.github.io/<레포지토리명>/` | `https://royalnco.github.io/hello-world/`             |
+
 ## 참고 자료
 
 - [Git 정보](https://docs.github.com/ko/get-started/using-git/about-git)
@@ -207,6 +244,8 @@ git checkout -b 새브랜치명
 - [Pull Request 만들기](https://docs.github.com/ko/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request)
 - [Pull Request에서 제안된 변경 내용 검토하기](https://docs.github.com/ko/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/reviewing-proposed-changes-in-a-pull-request)
 - [이슈 생성하기](https://docs.github.com/ko/issues/tracking-your-work-with-issues/using-issues/creating-an-issue)
+- [GitHub Pages 사이트 만들기](https://docs.github.com/ko/pages/getting-started-with-github-pages/creating-a-github-pages-site)
+- [GitHub Pages 사이트 공개 범위 변경하기](https://docs.github.com/en/pages/getting-started-with-github-pages/changing-the-visibility-of-your-github-pages-site)
 
 ---
 
