@@ -2,6 +2,12 @@
 
 이 문서는 Git과 GitHub를 처음 접하는 임직원을 대상으로, 레포지토리 개념부터 Clone·Commit·Push·Pull, 브랜치·Pull Request, Issue 활용까지 실무 흐름을 단계별로 안내합니다. 각 명령어마다 Claude Code에게 같은 작업을 자연어로 요청할 수 있는 프롬프트 예시도 함께 제공합니다.
 
+## 전체 흐름 한눈에 보기
+
+Claude로 만든 결과물을 웹에 게시하기까지는 아래 5단계입니다. 각 단계의 용어는 뒤에서 하나씩 설명합니다.
+
+![전체 흐름도: Claude로 개발, 저장소 생성, 업로드, Pages 게시, 접속 확인](https://raw.githubusercontent.com/royalnco/github-manual/main/images/01-overall-flow.svg)
+
 ## 1. 기본 개념
 
 ### 1-1. Git이란
@@ -21,6 +27,11 @@ Git은 프로젝트의 변경 내용을 기록하고 추적하는 버전 관리 
 | **브랜치(Branch)**         | 기본 코드(main)에 영향을 주지 않고 별도로 작업할 수 있는 독립된 작업 흐름                                                    |
 | **Pull Request(PR)**       | 한 브랜치에서 작업한 변경 사항을 다른 브랜치(주로 main)에 반영해 달라고 제안하고 리뷰받는 절차                               |
 | **이슈(Issue)**            | 버그, 기능 요청, 할 일 등을 기록하고 추적하는 게시물                                                                         |
+| **머지(Merge)**            | 승인된 브랜치의 변경 사항을 `main`에 합치는 작업                                                                               |
+
+아래 그림은 핵심 용어 6가지를 한 장으로 정리한 것입니다. 비유는 이해를 돕기 위한 보조 설명이며, 실제 업무에서는 기술용어를 그대로 사용합니다.
+
+![용어 지도: 저장소, 커밋, 푸시, 브랜치, PR, 머지](https://raw.githubusercontent.com/royalnco/github-manual/main/images/02-term-map.svg)
 
 ## 2. 레포지토리 생성
 
@@ -128,6 +139,10 @@ git pull origin 브랜치명
 
 별도 브랜치에서 작업하면 기본 브랜치(`main`)에 영향을 주지 않고 수정할 수 있으며, 작업 완료 후 Pull Request로 `main`에 병합(Merge)합니다.
 
+아래 그림이 브랜치 작업의 전체 흐름입니다.
+
+![브랜치 생성부터 커밋, 푸시, PR, 머지까지의 흐름](https://raw.githubusercontent.com/royalnco/github-manual/main/images/03-branch-pr-flow.svg)
+
 ### 4-2. 새 브랜치 만들기
 
 ```
@@ -206,6 +221,12 @@ GitHub Pages는 레포지토리에 있는 정적 파일(HTML, CSS, JS 등)을 �
 
 > **주의**: 로얄앤컴퍼니 조직(`royalnco`)은 **GitHub Team** 플랜을 사용 중이므로, 비공개(Private) 저장소에서도 Pages 게시(빌드)가 가능합니다. 다만 **게시된 웹사이트 자체는 기본적으로 누구나 접속 가능한 공개 상태**로 열립니다. 소스 저장소가 비공개라 해도 사이트 접근을 비공개로 제한하려면 GitHub Enterprise Cloud 플랜의 Pages 접근 제어 기능이 필요하며, Team 플랜에서는 지원되지 않습니다. 따라서 외부에 노출되면 안 되는 내용은 Pages로 게시하지 않으시기 바랍니다.
 
+아래 그림처럼 Pages는 저장소의 파일을 그대로 웹 주소로 열어 주는 방식입니다.
+
+![GitHub Pages 동작 원리](https://raw.githubusercontent.com/royalnco/github-manual/main/images/04-pages-how-it-works.svg)
+
+> **참고**: Pages로 만들기 어려운 기능(로그인, 입력값 저장 등)은 [05. 부록 Pages 가능·불가능](05-부록-Pages-가능-불가능)을 참고하세요.
+
 ### 6-2. 게시 소스 선택 방식
 
 Pages가 어떤 파일을 웹사이트로 변환할지 지정하는 방식은 두 가지입니다.
@@ -235,6 +256,12 @@ Pages가 어떤 파일을 웹사이트로 변환할지 지정하는 방식은 �
 | 조직/사용자 사이트(레포명이 `royalnco.github.io`인 경우) | `https://<조직 또는 사용자명>.github.io`      | `https://royalnco.github.io`                         |
 | 프로젝트 사이트(그 외 일반 레포명)          | `https://<조직 또는 사용자명>.github.io/<레포지토리명>/` | `https://royalnco.github.io/hello-world/`             |
 
+## 7. 올리기 전 3가지 확인
+
+저장소에 올리거나 웹에 게시하기 전에 아래 세 가지를 확인하세요.
+
+![올리기 전 확인: 조직 저장소, 공식 게시 수단, 비밀정보 제외](https://raw.githubusercontent.com/royalnco/github-manual/main/images/05-before-upload-checklist.svg)
+
 ## 참고 자료
 
 - [Git 정보](https://docs.github.com/ko/get-started/using-git/about-git)
@@ -245,8 +272,9 @@ Pages가 어떤 파일을 웹사이트로 변환할지 지정하는 방식은 �
 - [Pull Request에서 제안된 변경 내용 검토하기](https://docs.github.com/ko/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/reviewing-proposed-changes-in-a-pull-request)
 - [이슈 생성하기](https://docs.github.com/ko/issues/tracking-your-work-with-issues/using-issues/creating-an-issue)
 - [GitHub Pages 사이트 만들기](https://docs.github.com/ko/pages/getting-started-with-github-pages/creating-a-github-pages-site)
+- [GitHub Pages 제한 사항](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)
 - [GitHub Pages 사이트 공개 범위 변경하기](https://docs.github.com/en/pages/getting-started-with-github-pages/changing-the-visibility-of-your-github-pages-site)
 
 ---
 
-Last Updated: 2026-09-08
+Last Updated: 2026-12-11
